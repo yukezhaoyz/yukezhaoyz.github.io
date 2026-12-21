@@ -2,7 +2,7 @@
 
 My personal website: https://yukezhaoyz.github.io
 
-One hand-written HTML page (no framework, no build step), hosted free on GitHub Pages.
+One plain HTML page (no framework, no build step), hosted free on GitHub Pages.
 
 | File | What it is |
 |---|---|
