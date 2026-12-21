@@ -7,7 +7,10 @@
   --soft:light-dark(#f5f6f7,#161a1f);
   --faint:light-dark(#c3c9cf,#3a424a);
   --accent:light-dark(#6e56cf,#b9a7ff);
+  --tint:light-dark(#f5f2ff,#17142b);
+  --lav:color-mix(in srgb,var(--accent) 38%,transparent);
 }
+::selection{background:light-dark(#e4dcff,#3d3270)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -19,12 +22,14 @@ h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.025em}
 p{margin:0}
 .wrap{max-width:1040px;margin:0 auto;padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
 section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
-.label{color:var(--muted);font-size:15px;margin-bottom:18px}
+.label{color:var(--accent);font-size:15px;font-weight:500;margin-bottom:18px}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;max-width:22ch}
 .muted{color:var(--muted)}
-.arrow::after{content:" ↗";color:var(--muted)}
-.ul{border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s}
-.ul:hover{border-color:var(--ink)}
+.arrow::after{content:" ↗";color:var(--accent)}
+.ul{border-bottom:1px solid var(--lav);padding-bottom:2px;transition:border-color .2s}
+.ul:hover{border-color:var(--accent)}
+.tinted{background:var(--tint);border-top-color:transparent}
+.tinted + section,.tinted + footer{border-top-color:transparent}
 
 /* nav */
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
@@ -49,10 +54,10 @@ nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
 .who span{color:var(--muted);font-size:15px}
 .hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.08;max-width:18ch}
 .cred{color:var(--muted);font-size:16.5px;max-width:58ch;margin-top:22px}
-.hero h1 em{font-style:normal;color:var(--muted)}
+.hero h1 em{font-style:normal;color:var(--accent)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15.5px;border:1px solid var(--line);transition:border-color .2s,background .2s}
-.btn:hover{border-color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
 .btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
 .btn.dark .dot{background:light-dark(#b9a7ff,#6e56cf)}
@@ -71,6 +76,8 @@ nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
 .shot{display:block;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .shot img{display:block;width:100%;height:auto;transition:transform .4s}
 .shot:hover img{transform:scale(1.01)}
+.shot{transition:border-color .2s}
+.shot:hover{border-color:var(--accent)}
 .fbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;padding:26px 0 8px}
 .fbody h3{font-size:24px;margin-bottom:8px}
 .fbody p{color:var(--muted);max-width:62ch;font-size:16px}
@@ -79,6 +86,7 @@ nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
 .fbody .links{display:flex;flex-wrap:wrap;gap:20px;margin-top:16px;font-size:15px}
 .fbody .note{font-size:13.5px;margin-top:10px}
 .fbody .num{text-align:right}
+.fbody .num b,.item .num b{color:var(--accent)}
 .fbody .num b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1}
 .fbody .num span{color:var(--muted);font-size:14px;display:block;margin-top:6px;max-width:18ch;margin-left:auto}
 .list{margin-top:36px}
@@ -99,7 +107,7 @@ nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
 
 /* linkedin */
 .li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.card{background:var(--soft);border-radius:20px;padding:28px;display:grid;gap:18px}
+.card{background:var(--tint);border-radius:20px;padding:28px;display:grid;gap:18px}
 .card .top{display:flex;gap:16px;align-items:center}
 .card img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
 .card .name{font-weight:600}
