@@ -56,7 +56,9 @@ h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;max-width:22ch}
 nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
 nav.stuck{border-bottom-color:var(--line)}
 nav .wrap{display:flex;align-items:center;height:64px;gap:24px}
-nav .me{font-weight:600;flex:none}
+nav .me{display:inline-flex;align-items:center;gap:10px;font-weight:600;flex:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .25s,transform .25s,visibility .25s}
+nav .me.show{opacity:1;visibility:visible;transform:none}
+nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 nav ul{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px);list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;overflow-x:auto;scrollbar-width:none}
 nav ul::-webkit-scrollbar{display:none}
 nav ul li{flex:none}
@@ -153,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="me" href="#top">Yuke Zhao</a>
+    <a class="me" href="#top" aria-label="Yuke Zhao, back to top"><img src="photo.jpg" alt="" width="30" height="30"><span>Yuke Zhao</span></a>
     <ul>
       <li><a href="#path">Path</a></li>
       <li><a href="#work">Work</a></li>
@@ -363,7 +365,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 {
   const y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
   const nav=document.querySelector('nav');
-  const onScroll=()=>nav.classList.toggle('stuck',scrollY>8);
+  const me=nav.querySelector('.me'), who=document.querySelector('.who');
+  const onScroll=()=>{nav.classList.toggle('stuck',scrollY>8); me.classList.toggle('show',who.getBoundingClientRect().bottom<nav.offsetHeight);};
   addEventListener('scroll',onScroll,{passive:true}); onScroll();
   const links=[...document.querySelectorAll('nav ul a[href^="#"]')];
   const byId=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
