@@ -23,133 +23,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Yuke Zhao","jobTitle":"Data Engineer · CPA","url":"https://yukezhaoyz.github.io/","image":"https://yukezhaoyz.github.io/photo.jpg","email":"mailto:yukezhao.yz@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Vancouver","addressRegion":"BC","addressCountry":"CA"},"alumniOf":["Northeastern University","Arizona State University","University of Iowa"],"knowsLanguage":["English","Mandarin Chinese","French"],"sameAs":["https://www.linkedin.com/in/yuke-zhao","https://github.com/yukezhaoyz"]}
 </script>
-<style>
-:root{
-  color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0e1114);
-  --ink:light-dark(#11151a,#eceff2);
-  --muted:light-dark(#68717b,#97a1ab);
-  --line:light-dark(#e8ebee,#22282e);
-  --soft:light-dark(#f5f6f7,#161a1f);
-  --faint:light-dark(#c3c9cf,#3a424a);
-  --accent:light-dark(#d4492e,#ff7a5c);
-}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Geist,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
-h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.025em}
-p{margin:0}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(6vw,20px,env(safe-area-inset-left,0px));padding-right:max(6vw,20px,env(safe-area-inset-right,0px))}
-section{padding-block:clamp(48px,7vw,88px);border-top:1px solid var(--line)}
-.label{color:var(--muted);font-size:15px;margin-bottom:18px}
-h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;max-width:22ch}
-.muted{color:var(--muted)}
-.arrow::after{content:" ↗";color:var(--muted)}
-.ul{border-bottom:1px solid var(--line);padding-bottom:2px;transition:border-color .2s}
-.ul:hover{border-color:var(--ink)}
-
-/* nav */
-nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
-nav.stuck{border-bottom-color:var(--line)}
-nav .wrap{display:flex;align-items:center;height:64px;gap:24px}
-nav .me{display:inline-flex;align-items:center;gap:10px;font-weight:600;flex:none;opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .25s,transform .25s,visibility .25s}
-nav .me.show{opacity:1;visibility:visible;transform:none}
-nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
-nav ul{display:flex;align-items:center;gap:clamp(14px,2.6vw,30px);list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;overflow-x:auto;scrollbar-width:none}
-nav ul::-webkit-scrollbar{display:none}
-nav ul li{flex:none}
-nav ul a{color:var(--muted);display:inline-flex;align-items:center;gap:7px;padding:12px 0}
-nav ul a:hover,nav ul a.on{color:var(--ink)}
-nav ul a.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
-nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
-
-/* hero */
-.hero{padding-block:clamp(40px,7vw,96px) clamp(40px,5vw,64px)}
-.who{display:flex;align-items:center;gap:18px;margin-bottom:32px}
-.who img{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
-.who b{display:block;font-weight:600;font-size:18px}
-.who span{color:var(--muted);font-size:15px}
-.hero h1{font-size:clamp(36px,5.6vw,64px);line-height:1.08;max-width:18ch}
-.hero h1 em{font-style:normal;color:var(--muted)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:500;font-size:15.5px;border:1px solid var(--line);transition:border-color .2s,background .2s}
-.btn:hover{border-color:var(--ink)}
-.btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
-
-/* path */
-.path svg{display:block;width:100%;height:auto;margin:8px 0 8px;overflow:visible}
-.path svg path,.path svg circle{vector-effect:non-scaling-stroke}
-.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;list-style:none;padding:0;margin:0}
-.stages h3{font-size:19px;margin-bottom:2px}
-.stages .when{color:var(--muted);font-size:14.5px;margin-bottom:12px}
-.stages p{font-size:15.5px;color:var(--muted);line-height:1.6}
-.stages p b{color:var(--ink);font-weight:500}
-
-/* work */
-.list{margin-top:36px}
-.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 48px;padding:26px 0;border-top:1px solid var(--line)}
-.item:last-child{border-bottom:1px solid var(--line)}
-.item h3{font-size:22px;margin-bottom:8px}
-.item p{color:var(--muted);max-width:60ch;font-size:16px}
-.item .flow{font-size:14px;color:var(--muted);margin-top:14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.01em}
-.item .links{display:flex;gap:20px;margin-top:16px;font-size:15px}
-.item .num{text-align:right}
-.item .num b{display:block;font-size:clamp(30px,3.4vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1}
-.item .num span{color:var(--muted);font-size:14px;display:block;margin-top:6px;max-width:18ch;margin-left:auto}
-
-/* principles */
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:32px}
-.three h3{font-size:19px;margin-bottom:10px}
-.three p{color:var(--muted);font-size:15.5px}
-
-/* linkedin */
-.li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
-.card{background:var(--soft);border-radius:20px;padding:28px;display:grid;gap:18px}
-.card .top{display:flex;gap:16px;align-items:center}
-.card img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
-.card .name{font-weight:600}
-.card .head{color:var(--muted);font-size:14.5px;line-height:1.5}
-.card .about{font-size:16px;line-height:1.6}
-.card .post{border-top:1px solid var(--line);padding-top:16px;font-size:15px;color:var(--muted)}
-.card .post b{color:var(--ink);font-weight:500;display:block;margin-bottom:4px;font-size:14px}
-.card .btn{justify-self:start}
-
-/* now */
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);margin-top:32px}
-.two h3{font-size:15px;color:var(--muted);font-weight:400;margin-bottom:16px;letter-spacing:0}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{padding:14px 0;border-top:1px solid var(--line);font-size:16px}
-.rows li span{display:block;color:var(--muted);font-size:14.5px}
-
-/* contact */
-.contact h2{font-size:clamp(36px,5.6vw,64px);max-width:16ch;line-height:1.08}
-.contact p{color:var(--muted);max-width:52ch;margin-top:20px}
-footer{padding-block:28px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media (max-width:860px){
-  .stages{grid-template-columns:minmax(0,1fr) minmax(0,1fr);row-gap:36px}
-  .three,.li,.two{grid-template-columns:minmax(0,1fr)}
-  .path svg{display:none}
-}
-@media (max-width:560px){
-  nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:0 16px}
-  nav .talk{margin-left:auto}
-  nav ul{order:3;width:100%;margin:0;gap:16px;font-size:14.5px}
-  nav ul a{padding:8px 0 12px}
-  html{scroll-padding-top:104px}
-  .stages{grid-template-columns:minmax(0,1fr)}
-  .item{grid-template-columns:minmax(0,1fr)}
-  .item .num{text-align:left;order:-1}
-  .item .num span{margin-left:0}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
 
@@ -174,6 +48,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><b>Yuke Zhao, CPA</b><span>Data engineering · Vancouver, BC</span></div>
     </div>
     <h1>I spent five years asking whether numbers could be trusted. <em>Now I build the pipelines that make them trustworthy.</em></h1>
+    <p class="cred">Formerly Assurance Senior at BDO USA and Senior Audit Associate at RSM US. Now studying data analytics engineering at Northeastern University.</p>
     <div class="cta">
       <a class="btn dark" href="#work">See my work</a>
       <a class="btn" href="https://www.linkedin.com/in/yuke-zhao">Connect on LinkedIn <span class="muted">↗</span></a>
@@ -230,16 +105,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <p class="label">Selected work</p>
     <h2 id="workH">Each project starts with a question I cared about.</h2>
 
-    <div class="list">
-      <article class="item">
+    <article class="feature">
+      <a class="shot" href="earthquake.html"><img src="earthquake.jpg" alt="Earthquake Explorer: a bar chart of the twelve regions with the most M4.5+ earthquakes next to a world map of the 518 strong quakes, sized by magnitude." width="1600" height="956" loading="lazy"></a>
+      <div class="fbody">
         <div>
+          <p class="tag">Featured · case study</p>
           <h3>Where does the ground shake?</h3>
-          <p>Four years of earthquakes, explored from the Cascadia fault outward. One surprise: west Texas rivals California for small quakes, and its count fell as the state limited wastewater injection.</p>
+          <p>Four years of earthquakes, explored from the Cascadia fault outward: a small data product built end to end, from a public API to a tested app. One surprise: west Texas rivals California for small quakes, and its count fell as the state limited wastewater injection.</p>
           <div class="flow">USGS API → pandas → S3 → Streamlit · tested in CI</div>
-          <div class="links"><a class="ul arrow" href="https://earthquake-explorer-portfolio.onrender.com/">Live app</a><a class="ul arrow" href="https://github.com/yukezhaoyz/earthquake-explorer-portfolio">Code</a></div>
+          <div class="links"><a class="ul" href="earthquake.html">Read the case study →</a><a class="ul arrow" href="https://earthquake-explorer-portfolio.onrender.com/">Live app</a><a class="ul arrow" href="https://github.com/yukezhaoyz/earthquake-explorer-portfolio">Code</a></div>
+          <p class="note">The live app runs on a free plan, so the first visit can take about 30 seconds to wake.</p>
         </div>
         <div class="num"><b>64,150</b><span>earthquakes cleaned and served</span></div>
-      </article>
+      </div>
+    </article>
+
+    <div class="list">
 
       <article class="item">
         <div>
@@ -286,7 +167,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section id="approach" aria-labelledby="howH">
   <div class="wrap">
     <p class="label">How I work</p>
-    <h2 id="howH">An auditor's habits, applied to data.</h2>
+    <h2 id="howH">Audit-grade data: an auditor's habits, applied to pipelines.</h2>
     <div class="three">
       <div><h3>Reconcile before you trust</h3><p>Tests on every push and checks that catch silent errors before a dashboard does.</p></div>
       <div><h3>Keep the raw, show your work</h3><p>Original data kept, decisions written down. Lineage is audit evidence a computer can read.</p></div>

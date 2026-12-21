@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthquake Explorer case study</title>
+<meta name="claude:search" content="A case study page for a small earthquake data product: why it was built, a four-step pipeline from a public earthquake API to cloud storage to an interactive app, design decisions that keep the data honest, how it is tested, what it found, its limits and next steps. Minimal white layout with a screenshot and key figures.">
+<meta name="description" content="How I built Earthquake Explorer: a tested pipeline from the USGS API to S3 to a Streamlit app, and the decisions that keep 64,150 earthquakes honest.">
+<meta name="author" content="Yuke Zhao">
+<link rel="canonical" href="https://yukezhaoyz.github.io/earthquake.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Where does the ground shake? A case study · Yuke Zhao">
+<meta property="og:description" content="A tested pipeline from the USGS API to S3 to a Streamlit app, and the decisions that keep 64,150 earthquakes honest.">
+<meta property="og:url" content="https://yukezhaoyz.github.io/earthquake.html">
+<meta property="og:image" content="https://yukezhaoyz.github.io/earthquake.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2311151a'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e0563b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+.case h1{font-size:clamp(34px,5vw,56px);line-height:1.08;max-width:20ch;margin-top:12px}
+.case .back{color:var(--muted);font-size:15px}
+.case .back:hover{color:var(--ink)}
+.case .dek{color:var(--muted);font-size:clamp(17px,1.6vw,19px);max-width:60ch;margin-top:20px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{display:block;font-size:clamp(26px,3vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.1}
+.facts span{color:var(--muted);font-size:14.5px}
+.case .shot{margin-top:40px}
+.prose{max-width:68ch}
+.prose p{color:var(--muted);margin-top:16px}
+.prose p b{color:var(--ink);font-weight:500}
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.steps li{position:relative;padding:20px 22px 22px;border:1px solid var(--line);margin-left:-1px}
+.steps li:first-child{border-radius:14px 0 0 14px;margin-left:0}
+.steps li:last-child{border-radius:0 14px 14px 0}
+.steps li+li::before{content:"→";position:absolute;left:-10px;top:20px;background:var(--bg);color:var(--accent);padding:0 2px;line-height:1.2}
+.steps small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.steps b{display:block;font-weight:500;margin-bottom:6px}
+.steps code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.steps p{color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.55}
+.dec{margin-top:28px}
+.dec div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px 40px;padding:18px 0;border-top:1px solid var(--line)}
+.dec div:last-child{border-bottom:1px solid var(--line)}
+.dec b{font-weight:500}
+.dec p{color:var(--muted);font-size:15.5px}
+.bul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:12px;max-width:68ch}
+.bul li{padding-left:20px;position:relative;color:var(--muted)}
+.bul li::before{content:"";position:absolute;left:0;top:.65em;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.bul li b{color:var(--ink);font-weight:500}
+@media (max-width:860px){
+  .steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+  .steps li,.steps li:first-child,.steps li:last-child{border-radius:14px;margin-left:0}
+  .steps li+li::before{display:none}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:560px){
+  .steps,.dec div{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="me show" href="index.html" aria-label="Yuke Zhao, home"><img src="photo.jpg" alt="" width="30" height="30"><span>Yuke Zhao</span></a>
+    <ul>
+      <li><a href="#pipeline">Pipeline</a></li>
+      <li><a href="#decisions">Decisions</a></li>
+      <li><a href="#testing">Testing</a></li>
+      <li><a href="#limits">Limits</a></li>
+      <li><a href="index.html#work">Work</a></li>
+    </ul>
+    <a class="btn dark talk" href="index.html#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero case" id="top">
+  <div class="wrap">
+    <a class="back" href="index.html#work">← Selected work</a>
+    <h1>Where does the ground shake?</h1>
+    <p class="dek">A case study in building a small data product end to end: pulling four years of earthquakes from a public API, storing them in the cloud, and serving them in an app that's tested on every push.</p>
+    <div class="cta">
+      <a class="btn dark" href="https://earthquake-explorer-portfolio.onrender.com/">Open the live app <span>↗</span></a>
+      <a class="btn" href="https://github.com/yukezhaoyz/earthquake-explorer-portfolio">Read the code <span class="muted">↗</span></a>
+    </div>
+    <div class="facts">
+      <div><b>64,150</b><span>earthquakes, 2022 to 2025</span></div>
+      <div><b>8.7 MB</b><span>cleaned catalog, stored in S3</span></div>
+      <div><b>7</b><span>pages, from world view to one city</span></div>
+      <div><b>6</b><span>filter settings every page is tested under</span></div>
+    </div>
+    <a class="shot" href="https://earthquake-explorer-portfolio.onrender.com/"><img src="earthquake.jpg" alt="The app's world page: a bar chart of the twelve regions with the most M4.5+ earthquakes, beside a world map of the 518 strong quakes sized by magnitude." width="1600" height="956"></a>
+  </div>
+</header>
+
+<main>
+
+<section aria-labelledby="whyH">
+  <div class="wrap prose">
+    <p class="label">Why I built it</p>
+    <h2 id="whyH">One fault shaped the place I live.</h2>
+    <p>What I love most about the Pacific Northwest is its nature: volcanoes, rainforests and a wild coast, all shaped by one fault, Cascadia. I wanted to know how much the ground under it really moves, and how that compares with the rest of the world.</p>
+    <p>It was also a chance to build something the way I'd want a client's data built: <b>raw data from a source of record, a repeatable load, and checks I can point to.</b></p>
+  </div>
+</section>
+
+<section id="pipeline" aria-labelledby="pipeH">
+  <div class="wrap">
+    <p class="label">The pipeline</p>
+    <h2 id="pipeH">Four steps, each with one job.</h2>
+    <ol class="steps">
+      <li><small>Source</small><b>USGS Earthquake Catalog API</b><code>public API</code><p>The source of record for recorded earthquakes.</p></li>
+      <li><small>Extract and clean</small><b>fetch_data.py</b><code>pandas</code><p>One request per year. Cleans the records and labels each quake with its region.</p></li>
+      <li><small>Store</small><b>AWS S3, us-west-2</b><code>upload_to_s3.py · boto3</code><p>Uploads the catalog once, and skips the upload if the same file is already there.</p></li>
+      <li><small>Serve</small><b>Streamlit on Render</b><code>data.py · cached 1 day</code><p>Reads from S3 once and caches it, so moving a slider never re-downloads the file.</p></li>
+    </ol>
+    <ul class="bul">
+      <li><b>The data lives in S3, not in the repo.</b> The repo holds only code, and the catalog is uploaded on its own.</li>
+      <li><b>No credentials in the code.</b> Locally, boto3 reads my AWS profile. On Render, it reads environment variables.</li>
+      <li><b>Re-runnable.</b> A reprocess flag re-labels the saved catalog without downloading it again.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="decisions" aria-labelledby="decH">
+  <div class="wrap">
+    <p class="label">Decisions</p>
+    <h2 id="decH">Choices that keep the data honest.</h2>
+    <div class="dec">
+      <div><b>M4.5+ worldwide, M2.5+ in the U.S.</b><p>Small quakes are only recorded reliably where sensor networks are dense. Mixing the two thresholds would make the U.S. look far shakier than it is.</p></div>
+      <div><b>A normal axis first, a log view on request</b><p>The magnitude histogram opens on an axis anyone can read. A switch flips to a log axis so the rare big quakes become visible.</p></div>
+      <div><b>Colour steps by powers of ten</b><p>Counts run from 1 to tens of thousands, so the heatmap steps at 1, 10, 100 and 1,000, and every cell prints its exact count.</p></div>
+      <div><b>Exact values, not only pictures</b><p>Maps come with a "View as table" option, and colour is never the only signal. Text contrast meets WCAG's 4.5:1.</p></div>
+      <div><b>Limits stated in the app</b><p>Counts show how often the ground shook, not how much harm it did. The app says so, alongside the other limits below.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="testing" aria-labelledby="testH">
+  <div class="wrap prose">
+    <p class="label">Testing</p>
+    <h2 id="testH">Tested like an audit: on the edge cases, not just the happy path.</h2>
+    <p>Every page is drawn under <b>six filter settings</b>, including <b>"no quakes left"</b> and <b>"only one week"</b>, the cases most likely to break a chart silently. Further tests cover navigation, saved settings, the log switch and the simulation (its rate, and that new quakes land near past ones).</p>
+    <p>The tests run on a made-up catalog, so they need no AWS access, and <b>GitHub Actions runs them on every push.</b></p>
+  </div>
+</section>
+
+<section aria-labelledby="foundH">
+  <div class="wrap">
+    <p class="label">What it found</p>
+    <h2 id="foundH">Three things the data says.</h2>
+    <div class="three">
+      <div><h3>Location matters more than timing</h3><p>A dozen regions, almost all on the Pacific Ring of Fire, hold 58% of the world's M4.5+ quakes. Big quakes are rare.</p></div>
+      <div><h3>People can make the ground shake</h3><p>The Permian Basin in west Texas has no plate boundary, yet rivals California for small quakes. Its yearly count fell from 737 to 488 as Texas limited deep wastewater injection.</p></div>
+      <div><h3>Quiet isn't safe</h3><p>Almost no quakes sit on the Cascadia Subduction Zone, because it's locked and storing strain, not releasing it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="limits" aria-labelledby="limH">
+  <div class="wrap">
+    <p class="label">Limits and next steps</p>
+    <h2 id="limH">What it can't tell you, and what I'd build next.</h2>
+    <div class="two">
+      <div>
+        <h3>Limits</h3>
+        <ul class="rows">
+          <li>Recording is uneven<span>Dense sensor networks catch more small quakes, so worldwide charts stop at M4.5.</span></li>
+          <li>Four years is short<span>Too short to call a long-term trend.</span></li>
+          <li>Timing isn't cause<span>The Permian decline lines up with Texas's injection limits, but the data can't prove one caused the other.</span></li>
+          <li>The simulation isn't a forecast<span>"What's next" shows one possible future, at the average rate in the data.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>If I took it further</h3>
+        <ul class="rows">
+          <li>Incremental daily loads<span>Fetch only new events instead of re-pulling whole years.</span></li>
+          <li>Partitioned Parquet in S3<span>Queried with Athena, instead of one CSV.</span></li>
+          <li>Scheduled, with data-quality checks<span>Row counts, duplicate event IDs and magnitude ranges checked on every run.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" aria-labelledby="nextH">
+  <div class="wrap">
+    <h2 id="nextH">Want to talk about it?</h2>
+    <p>I'm happy to walk through the code or the decisions behind it.</p>
+    <div class="cta">
+      <a class="btn dark" href="mailto:yukezhao.yz@gmail.com"><span class="dot"></span> yukezhao.yz@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/yuke-zhao">LinkedIn <span class="muted">↗</span></a>
+      <a class="btn" href="index.html#work">More work</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Yuke Zhao</span>
+    <span>Built for IE 6600, Northeastern University, Fall 2026 · Data: USGS Earthquake Catalog</span>
+  </div>
+</footer>
+
+<script>
+{
+  const y=document.getElementById('yr'); if(y) y.textContent=new Date().getFullYear();
+  const nav=document.querySelector('nav');
+  const onScroll=()=>nav.classList.toggle('stuck',scrollY>8);
+  addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  const links=[...document.querySelectorAll('nav ul a[href^="#"]')];
+  const byId=Object.fromEntries(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const spy=new IntersectionObserver(es=>{
+    for(const e of es){ if(!e.isIntersecting) continue;
+      links.forEach(a=>a.classList.remove('on'));
+      const a=byId[e.target.id]; if(a) a.classList.add('on');
+    }
+  },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('main section, header').forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
