@@ -6,7 +6,7 @@
   --line:light-dark(#e8ebee,#22282e);
   --soft:light-dark(#f5f6f7,#161a1f);
   --faint:light-dark(#c3c9cf,#3a424a);
-  --accent:light-dark(#d4492e,#ff7a5c);
+  --accent:light-dark(#6e56cf,#b9a7ff);
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -55,6 +55,7 @@ nav .talk{flex:none;min-height:38px;padding:0 16px;font-size:14.5px}
 .btn:hover{border-color:var(--ink)}
 .btn.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.btn.dark .dot{background:light-dark(#b9a7ff,#6e56cf)}
 
 /* path */
 .path svg{display:block;width:100%;height:auto;margin:8px 0 8px;overflow:visible}
