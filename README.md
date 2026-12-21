@@ -8,6 +8,7 @@ One plain HTML page (no framework, no build step), hosted free on GitHub Pages.
 |---|---|
 | `index.html` | The whole site: content, styles and a few lines of script |
 | `photo.jpg` | Headshot, cropped from my LinkedIn photo |
+| `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`, `logo.png` | The tick logo: browser tab, bookmarks, phone home screen, and a 512px copy |
 | `og.png` | The 1200×630 preview image LinkedIn and others show when the link is shared |
 
 ## Publish it (first time, about 5 minutes)
@@ -17,7 +18,7 @@ One plain HTML page (no framework, no build step), hosted free on GitHub Pages.
 
    ```bash
    git init -b main
-   git add index.html photo.jpg og.png README.md
+   git add .
    git commit -m "First version of my personal site"
    git remote add origin https://github.com/yukezhaoyz/yukezhaoyz.github.io.git
    git push -u origin main
